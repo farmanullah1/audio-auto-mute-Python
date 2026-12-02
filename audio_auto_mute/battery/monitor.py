@@ -1,8 +1,12 @@
 """
 Battery monitoring data structures for Audio Auto-Mute Guardian.
+Extended with circular buffer for historical battery data (charts).
 """
+import time
+import threading
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Optional, List, Tuple
+from collections import deque
 
 
 @dataclass
@@ -55,6 +59,74 @@ class EarphoneBatteryInfo:
             return "Not available"
         status_tag = "" if self.is_live else " (Disconnected)"
         return ", ".join(parts) + status_tag
+
+
+@dataclass
+class BatteryHistoryPoint:
+    """Single battery history data point."""
+    timestamp: float
+    overall: Optional[int]
+    left: Optional[int]
+    right: Optional[int]
+    case: Optional[int]
+    is_live: bool
+
+
+class BatteryHistoryBuffer:
+    """
+    Circular buffer for storing battery history data.
+    Max 2880 points @ 30s interval = 24 hours of history.
+    Thread-safe for concurrent access from monitor and GUI.
+    """
+    def __init__(self, max_points: int = 2880) -> None:
+        self._max_points = max_points
+        self._buffer: deque = deque(maxlen=max_points)
+        self._lock = threading.RLock()
+
+    def add(self, info: EarphoneBatteryInfo) -> None:
+        """Add a battery reading to the buffer."""
+        with self._lock:
+            point = BatteryHistoryPoint(
+                timestamp=info.last_updated or time.time(),
+                overall=info.overall,
+                left=info.left,
+                right=info.right,
+                case=info.case,
+                is_live=info.is_live,
+            )
+            self._buffer.append(point)
+
+    def get_all(self) -> List[BatteryHistoryPoint]:
+        """Get all history points (thread-safe copy)."""
+        with self._lock:
+            return list(self._buffer)
+
+    def get_recent(self, seconds: float = 3600) -> List[BatteryHistoryPoint]:
+        """Get history points from the last N seconds."""
+        with self._lock:
+            cutoff = time.time() - seconds
+            return [p for p in self._buffer if p.timestamp >= cutoff]
+
+    def clear(self) -> None:
+        with self._lock:
+            self._buffer.clear()
+
+    def __len__(self) -> int:
+        with self._lock:
+            return len(self._buffer)
+
+
+# Global history buffer instance
+_history_buffer: Optional[BatteryHistoryBuffer] = None
+_history_lock = threading.Lock()
+
+
+def get_history_buffer() -> BatteryHistoryBuffer:
+    global _history_buffer
+    with _history_lock:
+        if _history_buffer is None:
+            _history_buffer = BatteryHistoryBuffer()
+        return _history_buffer
 
 
 def print_battery_summary(info: EarphoneBatteryInfo, target_name: Optional[str] = None):

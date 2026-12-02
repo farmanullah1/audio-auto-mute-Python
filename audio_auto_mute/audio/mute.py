@@ -3,6 +3,7 @@ Audio endpoint mute/restore logic for Audio Auto-Mute Guardian.
 """
 import comtypes
 import logging
+import time
 from typing import Dict, Optional
 
 from pycaw.pycaw import AudioUtilities, IMMDeviceEnumerator
@@ -154,3 +155,54 @@ def restore_endpoint(
     except (comtypes.COMError, OSError) as e:
         logger.error("Failed to restore mute state for '%s': %s", device_name, e)
         return False
+
+
+def run_test_mute() -> int:
+    """
+    Test mute functionality on the default playback device.
+    Mutes for 2 seconds, then restores. Returns 0 on success.
+    """
+    logger = logging.getLogger("AudioAutoMute.TestMute")
+    logger.setLevel(logging.INFO)
+
+    try:
+        enumerator = AudioUtilities.GetDeviceEnumerator()
+    except Exception as e:
+        logger.error("Failed to get device enumerator: %s", e)
+        return 1
+
+    saved_states: Dict[str, SavedDeviceState] = {}
+
+    try:
+        def_imm = enumerator.GetDefaultAudioEndpoint(0, 0)  # flow=0 (eRender), role=0 (eConsole)
+        if not def_imm:
+            logger.error("No default playback device found")
+            return 1
+
+        def_id = def_imm.GetId()
+        dev = AudioUtilities.CreateDevice(def_imm)
+        name = dev.FriendlyName or "Default Device"
+        logger.info("Testing mute on default device: '%s'", name)
+
+        # Mute
+        success = mute_endpoint(enumerator, def_id, name, saved_states, logger)
+        if not success:
+            logger.error("Failed to mute device")
+            return 1
+
+        print(f"Muted '{name}'. Waiting 2 seconds...")
+        time.sleep(2)
+
+        # Restore
+        success = restore_endpoint(enumerator, def_id, saved_states, logger)
+        if not success:
+            logger.warning("Restore did not apply (device may have been already muted)")
+        else:
+            print(f"Restored '{name}'.")
+
+        print("Test mute completed successfully.")
+        return 0
+
+    except Exception as e:
+        logger.error("Test mute failed: %s", e)
+        return 1

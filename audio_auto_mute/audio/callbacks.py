@@ -33,7 +33,7 @@ from ..audio.devices import (
     get_default_render_device,
 )
 from ..audio.mute import mute_endpoint, restore_endpoint
-from ..battery.monitor import EarphoneBatteryInfo
+from ..battery.monitor import EarphoneBatteryInfo, get_history_buffer
 from ..battery.query import query_bluetooth_battery
 from ..notifications import trigger_media_pause, show_desktop_notification
 
@@ -295,6 +295,9 @@ class AudioAutoMuteMonitor(MMNotificationClient):
             )
 
             self.battery_info = new_info
+
+            # Add to history buffer for charts
+            get_history_buffer().add(new_info)
 
             if changed and (new_info.overall is not None or new_info.left is not None or new_info.right is not None or new_info.case is not None):
                 self.logger.info("Battery status: %s", new_info.summary_str())

@@ -61,3 +61,42 @@ def get_default_render_device(enumerator: IMMDeviceEnumerator) -> Tuple[Optional
         return dev_id, (dev.FriendlyName or "Default Playback Device")
     except (comtypes.COMError, OSError):
         return None, None
+
+
+def print_devices_summary(enumerator: Optional[IMMDeviceEnumerator] = None) -> None:
+    """Prints a summary of all audio playback endpoints."""
+    if enumerator is None:
+        enumerator = AudioUtilities.GetDeviceEnumerator()
+
+    STATE_NAMES = {
+        1: "ACTIVE",
+        2: "DISABLED",
+        4: "NOT PRESENT",
+        8: "UNPLUGGED",
+    }
+
+    try:
+        collection = enumerator.EnumAudioEndpoints(0, 0x0000000F)  # eRender, ALL
+        count = collection.GetCount()
+
+        print("\n" + "=" * 70)
+        print(" Audio Playback Endpoints")
+        print("=" * 70)
+        print(f"{'#':<3} {'State':<12} {'Device ID':<50} {'Friendly Name'}")
+        print("-" * 70)
+
+        for i in range(count):
+            try:
+                imm = collection.Item(i)
+                dev_id = imm.GetId()
+                state = imm.GetState()
+                dev = AudioUtilities.CreateDevice(imm)
+                name = dev.FriendlyName or "Unknown"
+                state_str = STATE_NAMES.get(state, f"UNKNOWN({state})")
+                print(f"{i:<3} {state_str:<12} {dev_id:<50} {name}")
+            except (comtypes.COMError, OSError) as e:
+                print(f"{i:<3} {'ERROR':<12} {'N/A':<50} {e}")
+
+        print("=" * 70 + "\n")
+    except Exception as e:
+        print(f"Error enumerating devices: {e}")
