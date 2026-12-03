@@ -1,6 +1,6 @@
 [project]
 name = "audio-auto-mute"
-version = "1.0.0"
+version = "3.0.0"
 description = "Windows Audio Auto-Mute Guardian: Mutes speakers when wireless earphones disconnect."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -35,6 +35,10 @@ dev = [
     "pystray>=0.19",
     "Pillow>=10.0",
     "darkdetect>=0.8",
+    "customtkinter>=5.2,<6",
+    "babel>=2.12",
+    "cryptography>=42",
+    "requests>=2.31",
 ]
 test = [
     "pytest>=7.4",
@@ -45,10 +49,23 @@ gui = [
     "pystray>=0.19",
     "Pillow>=10.0",
     "darkdetect>=0.8",
+    "customtkinter>=5.2,<6",
+]
+v3 = [
+    "pystray>=0.19",
+    "Pillow>=10.0",
+    "darkdetect>=0.8",
+    "customtkinter>=5.2,<6",
+    "pycaw>=20240610",
+    "babel>=2.12",
+    "cryptography>=42",
+    "requests>=2.31",
 ]
 
 [project.scripts]
 audio-auto-mute = "audio_auto_mute.main:main"
+audio-auto-mute-v3 = "audio_auto_mute.v3.main:main"
+audio-auto-mute-service = "audio_auto_mute.v3.service:main"
 
 [tool.pytest.ini_options]
 testpaths = ["test_audio_auto_mute.py"]
@@ -71,18 +88,18 @@ strict = true
 line-length = 100
 target-version = "py310"
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "UP",  # pyupgrade
-    "B",   # flake8-bugbear
-    "C4",  # flake8-comprehensions
-    "SIM", # flake8-simplify
-    "TID", # flake8-tidy-imports
+    "E",
+    "W",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "C4",
+    "SIM",
+    "TID",
 ]
 ignore = [
-    "S101", # assert statements in tests
+    "S101",
 ]
 per-file-ignores = { "test_*.py" = ["S101"] }
 
@@ -115,14 +132,40 @@ hiddenimports = [
     "audio_auto_mute.gui.charts",
     "audio_auto_mute.gui.hotkeys",
     "audio_auto_mute.gui.theme",
+    "audio_auto_mute.v3",
+    "audio_auto_mute.v3.theme_v3",
+    "audio_auto_mute.v3.dashboard_v3",
+    "audio_auto_mute.v3.settings_v3",
+    "audio_auto_mute.v3.tray_v3",
+    "audio_auto_mute.v3.hotkeys_v3",
+    "audio_auto_mute.v3.profiles",
+    "audio_auto_mute.v3.rules",
+    "audio_auto_mute.v3.sessions",
+    "audio_auto_mute.v3.service",
+    "audio_auto_mute.v3.backup",
+    "audio_auto_mute.v3.updater",
+    "audio_auto_mute.v3.i18n",
     "pystray",
     "PIL",
     "PIL.Image",
     "PIL.ImageDraw",
     "darkdetect",
+    "customtkinter",
+    "babel",
+    "cryptography",
+    "requests",
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["audio_auto_mute*"]
 exclude = ["installer*"]
+
+[tool.babel]
+domain = "messages"
+input_dirs = ["audio_auto_mute/v3"]
+output_file = "locale/messages.pot"
+project = "Audio Auto-Mute Guardian"
+version = "3.0.0"
+copyright_holder = "Audio Guardian Contributors"
+msgid_bugs_address = "https://github.com/farmanullah1/audio-auto-mute-Python/issues"

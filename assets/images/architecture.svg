@@ -1,0 +1,116 @@
+<svg width="900" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+      <feOffset dx="0" dy="4" result="offsetblur" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.3" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="35" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Audio Auto-Mute Guardian v3 — Architecture</text>
+  
+  <!-- Left: GUI Layer -->
+  <rect x="50" y="60" width="260" height="400" fill="#111827" rx="12" filter="url(#shadow)" />
+  <rect x="50" y="60" width="260" height="45" fill="url(#grad1)" rx="12 12 0 0" />
+  <text x="180" y="88" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle">GUI Layer (CustomTkinter)</text>
+  
+  <rect x="70" y="120" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="85" y="140" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Dashboard Window</text>
+  <text x="85" y="158" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Status badge • Battery chart • Quick actions</text>
+  
+  <rect x="70" y="190" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="85" y="210" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Settings Dialog</text>
+  <text x="85" y="228" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Profiles • Hotkeys • Rules • Auto-updater</text>
+  
+  <rect x="70" y="260" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="85" y="280" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">System Tray (pystray)</text>
+  <text x="85" y="298" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">4-state icons • Context menu • Auto-start</text>
+  
+  <rect x="70" y="330" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="85" y="350" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Global Hotkeys</text>
+  <text x="85" y="368" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Win+Alt+M/U/S/B • Key capture editor</text>
+  
+  <!-- Center: Core Layer -->
+  <rect x="330" y="60" width="260" height="400" fill="#111827" rx="12" filter="url(#shadow)" />
+  <rect x="330" y="60" width="260" height="45" fill="url(#grad2)" rx="12 12 0 0" />
+  <text x="460" y="88" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Core Layer (WASAPI + COM)</text>
+  
+  <rect x="350" y="120" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="365" y="140" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Audio Monitor</text>
+  <text x="365" y="158" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">IMMNotificationClient • Device callbacks</text>
+  
+  <rect x="350" y="190" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="365" y="210" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Battery Monitor</text>
+  <text x="365" y="228" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">cfgmgr32.dll • History buffer • Low-battery</text>
+  
+  <rect x="350" y="260" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="365" y="280" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Audio Sessions</text>
+  <text x="365" y="298" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">IAudioSessionControl2 • Per-app volume</text>
+  
+  <rect x="350" y="330" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="365" y="350" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Config + Logger</text>
+  <text x="365" y="368" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Registry + JSON fallback • Rotating logs</text>
+  
+  <!-- Right: Service & IPC -->
+  <rect x="610" y="60" width="260" height="400" fill="#111827" rx="12" filter="url(#shadow)" />
+  <rect x="610" y="60" width="260" height="45" fill="url(#grad3)" rx="12 12 0 0" />
+  <text x="740" y="88" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Service Layer (NSSM)</text>
+  
+  <rect x="630" y="120" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="645" y="140" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Windows Service</text>
+  <text x="645" y="158" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Runs at boot • No login required • Auto-restart</text>
+  
+  <rect x="630" y="190" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="645" y="210" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">JSON-RPC IPC</text>
+  <text x="645" y="228" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">\\.\pipe\AudioAutoMute • State sync</text>
+  
+  <rect x="630" y="260" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="645" y="280" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Rules Engine</text>
+  <text x="645" y="298" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">Schedule • Focus Assist • Process • Power</text>
+  
+  <rect x="630" y="330" width="220" height="55" fill="#1f2937" rx="8" />
+  <text x="645" y="350" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Backup + Updater</text>
+  <text x="645" y="368" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="11">AES-256-GCM • GitHub Gist • GitHub Releases</text>
+  
+  <!-- Bottom: External -->
+  <rect x="330" y="480" width="260" height="40" fill="#374151" rx="8" />
+  <text x="460" y="505" fill="#f9fafb" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Windows Core Audio API (pycaw + comtypes)</text>
+  
+  <!-- Arrows -->
+  <line x1="310" y1="145" x2="330" y2="145" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="310" y1="215" x2="330" y2="215" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="310" y1="285" x2="330" y2="285" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="310" y1="355" x2="330" y2="355" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  
+  <line x1="590" y1="145" x2="610" y2="145" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="590" y1="215" x2="610" y2="215" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="590" y1="285" x2="610" y2="285" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="590" y1="355" x2="610" y2="355" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  
+  <line x1="460" y1="460" x2="460" y2="480" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+  
+  <!-- Legend -->
+  <text x="50" y="480" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="12">Data Flow</text>
+  <line x1="95" y1="480" x2="125" y2="480" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowhead)" />
+</svg>

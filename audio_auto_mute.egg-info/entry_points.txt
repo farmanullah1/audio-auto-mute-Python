@@ -1,0 +1,4 @@
+[console_scripts]
+audio-auto-mute = audio_auto_mute.main:main
+audio-auto-mute-service = audio_auto_mute.v3.service:main
+audio-auto-mute-v3 = audio_auto_mute.v3.main:main
